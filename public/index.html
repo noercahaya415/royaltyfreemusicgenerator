@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royalty-Free Music Generator</title>
+    <meta name="description" content="Generate copyright-free music for your business">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link rel="icon" href="/assets/images/icons/favicon.ico">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-container">
+                <img src="/assets/images/logo.png" alt="Royalty-Free Music" class="logo">
+                <h1>Royalty-Free Music Generator</h1>
+            </div>
+            <nav class="auth-nav" id="auth-nav">
+                <button id="login-btn">Login</button>
+                <button id="signup-btn">Sign Up</button>
+                <div class="user-profile hidden" id="user-profile">
+                    <span id="username-display"></span>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <section class="generator-section">
+                <div class="visualizer-container">
+                    <canvas id="audio-visualizer"></canvas>
+                </div>
+                
+                <div class="controls-container">
+                    <div class="genre-selector">
+                        <label for="genre-select">Select Genre:</label>
+                        <select id="genre-select">
+                            <option value="ambient">Ambient</option>
+                            <option value="jazz">Jazz</option>
+                            <option value="pop">Pop Instrumental</option>
+                            <option value="electronic">Electronic</option>
+                            <option value="classical">Classical</option>
+                        </select>
+                    </div>
+                    
+                    <div class="duration-selector">
+                        <label for="duration-slider">Duration: <span id="duration-value">2</span> min</label>
+                        <input type="range" id="duration-slider" min="1" max="10" value="2">
+                    </div>
+                    
+                    <button id="generate-btn" class="primary-btn">Generate Music</button>
+                    <button id="stop-btn" class="secondary-btn hidden">Stop</button>
+                    
+                    <div class="track-info hidden" id="track-info">
+                        <h3>Currently Playing: <span id="track-title">Untitled Track</span></h3>
+                        <div class="track-actions">
+                            <button id="save-btn" class="save-btn">Save to Playlist</button>
+                            <span id="save-status"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="playlist-section hidden" id="playlist-section">
+                <h2>Your Playlist</h2>
+                <div class="playlist-container" id="playlist-container">
+                    <!-- Playlist items will be added here dynamically -->
+                </div>
+            </section>
+            
+            <section class="account-section hidden" id="account-section">
+                <h2>Account Information</h2>
+                <div class="account-info">
+                    <p>Account Type: <span id="account-type">Free</span></p>
+                    <p>Generations Left Today: <span id="generations-left">3</span></p>
+                    <button id="upgrade-btn" class="primary-btn">Upgrade Account</button>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>© 2023 Royalty-Free Music Generator. All generated music is copyright-free.</p>
+        </footer>
+    </div>
+    
+    <!-- Auth Modal -->
+    <div class="modal hidden" id="auth-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="auth-forms">
+                <div class="auth-form" id="login-form">
+                    <h2>Login</h2>
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button id="submit-login" class="primary-btn">Login</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-signup">Sign up</a></p>
+                </div>
+                
+                <div class="auth-form hidden" id="signup-form">
+                    <h2>Sign Up</h2>
+                    <input type="text" id="signup-name" placeholder="Name" required>
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <button id="submit-signup" class="primary-btn">Sign Up</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/assets/js/app.js" type="module"></script>
+</body>
+</html>
